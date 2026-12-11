@@ -12,8 +12,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Extract uploaded Android source package
+        run: |
+          if [ -f "OverTime-Supabase-Admin-Upload-Package.zip" ]; then
+            unzip -o "OverTime-Supabase-Admin-Upload-Package.zip" -d .
+          fi
+          test -f ./gradlew
+          test -f ./app/build.gradle.kts
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
