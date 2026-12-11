@@ -16,8 +16,13 @@ jobs:
         uses: actions/checkout@v4
       - name: Extract uploaded Android source package
         run: |
-          if [ -f "OverTime-Supabase-Admin-Upload-Package.zip" ]; then
+          if [ -f "OverTime-Modern-UI.zip" ]; then
+            unzip -o "OverTime-Modern-UI.zip" -d .
+          elif [ -f "OverTime-Supabase-Admin-Upload-Package.zip" ]; then
             unzip -o "OverTime-Supabase-Admin-Upload-Package.zip" -d .
+          else
+            echo "No supported Android source ZIP found."
+            exit 1
           fi
           test -f ./gradlew
           test -f ./app/build.gradle.kts
