@@ -16,7 +16,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Extract uploaded Android source package
         run: |
-          if [ -f "OverTime-Modern-UI.zip" ]; then
+          if [ -f "OverTime-Modern-UI-UPDATED.zip" ]; then
+            unzip -o "OverTime-Modern-UI-UPDATED.zip" -d .
+          elif [ -f "OverTime-Modern-UI.zip" ]; then
             unzip -o "OverTime-Modern-UI.zip" -d .
           elif [ -f "OverTime-Supabase-Admin-Upload-Package.zip" ]; then
             unzip -o "OverTime-Supabase-Admin-Upload-Package.zip" -d .
