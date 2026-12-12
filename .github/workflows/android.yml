@@ -81,7 +81,7 @@ jobs:
       - name: Generate debug keystore
         run: |
           keytool -genkeypair -v \
-            -keystore debug.keystore \
+            -keystore "$(cat android_project_dir)/debug.keystore" \
             -storepass android \
             -alias androiddebugkey \
             -keypass android \
