@@ -94,6 +94,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: OverTime-debug-apk
-          path: ${{ env.GITHUB_WORKSPACE }}/source/**/app/build/outputs/apk/debug/*.apk
+          path: source/**/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
