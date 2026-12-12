@@ -16,7 +16,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Extract uploaded Android source package
         run: |
-          if [ -f "OverTime-Modern-UI-step13.zip" ]; then
+          if [ -f "OverTime-Modern-UI-step14.zip" ]; then
+            unzip -o "OverTime-Modern-UI-step14.zip" -d .
+          elif [ -f "OverTime-Modern-UI-step13.zip" ]; then
             unzip -o "OverTime-Modern-UI-step13.zip" -d .
           elif [ -f "OverTime-Modern-UI-step11.zip" ]; then
             unzip -o "OverTime-Modern-UI-step11.zip" -d .
