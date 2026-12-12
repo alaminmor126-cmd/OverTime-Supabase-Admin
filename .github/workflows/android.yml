@@ -16,40 +16,52 @@ jobs:
         uses: actions/checkout@v4
       - name: Extract uploaded Android source package
         run: |
-          if [ -f "OverTime-Modern-UI-step17-push-inapp.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step17-push-inapp.zip" -d .
+          if [ -f "overtime-admin-android.zip" ]; then
+            unzip -o "overtime-admin-android.zip" -d ./source
+          elif [ -f "OverTime-Modern-UI-step17-push-inapp.zip" ]; then
+            unzip -o "OverTime-Modern-UI-step17-push-inapp.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step16-push.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step16-push.zip" -d .
+            unzip -o "OverTime-Modern-UI-step16-push.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step15-fixed.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step15-fixed.zip" -d .
+            unzip -o "OverTime-Modern-UI-step15-fixed.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step14-fixed.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step14-fixed.zip" -d .
+            unzip -o "OverTime-Modern-UI-step14-fixed.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step7.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step7.zip" -d .
+            unzip -o "OverTime-Modern-UI-step7.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step14.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step14.zip" -d .
+            unzip -o "OverTime-Modern-UI-step14.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step13.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step13.zip" -d .
+            unzip -o "OverTime-Modern-UI-step13.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step11.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step11.zip" -d .
+            unzip -o "OverTime-Modern-UI-step11.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step10.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step10.zip" -d .
+            unzip -o "OverTime-Modern-UI-step10.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step6.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step6.zip" -d .
+            unzip -o "OverTime-Modern-UI-step6.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step5.zip" ]; then
-            unzip -o "OverTime-Modern-UI-step5.zip" -d .
+            unzip -o "OverTime-Modern-UI-step5.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-UPDATED.zip" ]; then
-            unzip -o "OverTime-Modern-UI-UPDATED.zip" -d .
+            unzip -o "OverTime-Modern-UI-UPDATED.zip" -d ./source
           elif [ -f "OverTime-Modern-UI.zip" ]; then
-            unzip -o "OverTime-Modern-UI.zip" -d .
+            unzip -o "OverTime-Modern-UI.zip" -d ./source
           elif [ -f "OverTime-Supabase-Admin-Upload-Package.zip" ]; then
-            unzip -o "OverTime-Supabase-Admin-Upload-Package.zip" -d .
+            unzip -o "OverTime-Supabase-Admin-Upload-Package.zip" -d ./source
           else
             echo "No supported Android source ZIP found."
             exit 1
           fi
-          test -f ./gradlew
-          test -f ./app/build.gradle.kts
+          GRADLEW=$(find ./source -type f -name gradlew | head -n 1)
+          if [ -z "$GRADLEW" ]; then
+            echo "Gradle wrapper (gradlew) was not found in the uploaded ZIP."
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$GRADLEW")
+          cd "$PROJECT_DIR"
+          if [ ! -f "./app/build.gradle.kts" ] && [ ! -f "./app/build.gradle" ]; then
+            echo "Android app Gradle build file was not found."
+            exit 1
+          fi
+          echo "$PWD" > "$GITHUB_WORKSPACE/android_project_dir"
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -75,12 +87,13 @@ jobs:
             -dname "CN=Android Debug,O=Android,C=US"
       - name: Build debug APK
         run: |
+          cd "$(cat android_project_dir)"
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: OverTime-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: ${{ env.GITHUB_WORKSPACE }}/source/**/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
