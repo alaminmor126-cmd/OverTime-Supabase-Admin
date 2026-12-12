@@ -18,6 +18,8 @@ jobs:
         run: |
           if [ -f "overtime-admin-android.zip" ]; then
             unzip -o "overtime-admin-android.zip" -d ./source
+          elif [ -f "overtime-admin-android (1).zip" ]; then
+            unzip -o "overtime-admin-android (1).zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step17-push-inapp.zip" ]; then
             unzip -o "OverTime-Modern-UI-step17-push-inapp.zip" -d ./source
           elif [ -f "OverTime-Modern-UI-step16-push.zip" ]; then
