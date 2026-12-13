@@ -56,12 +56,12 @@ jobs:
             echo "No supported Android source ZIP found."
             exit 1
           fi
-          GRADLEW=$(find ./source -type f -name gradlew | head -n 1)
-          if [ -z "$GRADLEW" ]; then
-            echo "Gradle wrapper (gradlew) was not found in the uploaded ZIP."
+          SETTINGS_FILE=$(find ./source -type f \( -name settings.gradle.kts -o -name settings.gradle \) | head -n 1)
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "Gradle settings file was not found in the uploaded ZIP."
             exit 1
           fi
-          PROJECT_DIR=$(dirname "$GRADLEW")
+          PROJECT_DIR=$(dirname "$SETTINGS_FILE")
           cd "$PROJECT_DIR"
           if [ ! -f "./app/build.gradle.kts" ] && [ ! -f "./app/build.gradle" ]; then
             echo "Android app Gradle build file was not found."
@@ -80,6 +80,14 @@ jobs:
           accept-android-sdk-licenses: true
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Generate Gradle wrapper if missing
+        run: |
+          cd "$(cat android_project_dir)"
+          if [ ! -f "./gradlew" ]; then
+            gradle wrapper --gradle-version 8.9
+          fi
       - name: Generate debug keystore
         run: |
           keytool -genkeypair -v \
