@@ -20,6 +20,8 @@ jobs:
             unzip -o "OvertimeApp.zip" -d ./source
           elif [ -f "Overtime_App_updated.zip" ]; then
             unzip -o "Overtime_App_updated.zip" -d ./source
+          elif [ -f "Overtime_App_updated (1).zip" ]; then
+            unzip -o "Overtime_App_updated (1).zip" -d ./source
           elif [ -f "overtime-admin-android.zip" ]; then
             unzip -o "overtime-admin-android.zip" -d ./source
           elif [ -f "overtime-admin-android (1).zip" ]; then
