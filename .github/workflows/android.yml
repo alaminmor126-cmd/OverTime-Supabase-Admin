@@ -16,7 +16,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Extract uploaded Android source package
         run: |
-          if [ -f "OvertimeApp.zip" ]; then
+          if [ -f "Overtime_App_updated (2).zip" ]; then
+            unzip -o "Overtime_App_updated (2).zip" -d ./source
+          elif [ -f "OvertimeApp.zip" ]; then
             unzip -o "OvertimeApp.zip" -d ./source
           elif [ -f "Overtime_App_updated.zip" ]; then
             unzip -o "Overtime_App_updated.zip" -d ./source
