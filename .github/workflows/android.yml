@@ -16,7 +16,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Extract uploaded Android source package
         run: |
-          if [ -f "Overtime_App_updated (3).zip" ]; then
+          if [ -f "Jomi-Map-Native-Android-Source.zip" ]; then
+            unzip -o "Jomi-Map-Native-Android-Source.zip" -d ./source
+          elif [ -f "Overtime_App_updated (3).zip" ]; then
             unzip -o "Overtime_App_updated (3).zip" -d ./source
           elif [ -f "Overtime_App_updated (2).zip" ]; then
             unzip -o "Overtime_App_updated (2).zip" -d ./source
