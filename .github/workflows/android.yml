@@ -16,7 +16,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Extract uploaded Android source package
         run: |
-          if [ -f "JomiMap (1).zip" ]; then
+          if [ -f "JomiMap (2).zip" ]; then
+            unzip -o "JomiMap (2).zip" -d ./source
+          elif [ -f "JomiMap (1).zip" ]; then
             unzip -o "JomiMap (1).zip" -d ./source
           elif [ -f "JomiMap.zip" ]; then
             unzip -o "JomiMap.zip" -d ./source
